@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Aaron John Montaño · Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span>AJ</span>Montaño
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="objectives.html">Objective</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="objectives.html">Objective</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div class="container">
+        <h1 class="page-title">My Projects</h1>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3>Student Information System</h3>
+            <p>Developed a simple system using Java and MySQL to manage student records. This system allows users to add, update, delete, and view student information efficiently.</p>
+          </div>
+          <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>Created a personal responsive website using HTML, CSS, and JavaScript. Features include mobile responsiveness and clean layout.</p>
+          </div>
+          <div class="project-card">
+            <h3>Library Management System</h3>
+            <p>Designed a basic database system for tracking books and borrowers. Includes features for book checkout, return processing, and inventory management.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <a href="https://www.facebook.com/aaron.john.montano.2024" target="_blank" class="footer-social-link" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="mailto:aaronjohn.m2004@gmail.com" class="footer-social-link" aria-label="Gmail">
+          <i class="fab fa-google"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', function() {
+          mobileMenu.classList.toggle('active');
+          const icon = hamburgerBtn.querySelector('i');
+          if (mobileMenu.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      }
+
+      const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.remove('active');
+          const icon = hamburgerBtn.querySelector('i');
+          if (icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
